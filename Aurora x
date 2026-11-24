@@ -3185,6 +3185,7 @@ local Aim = {
 }
 
 local holding, latched, aimTarget = false, false, false
+local aimLook -- dis kamerada yumusatilmis bakis yonu
 local btnHold = false -- ekrandaki aim butonu basili mi
 local fovCircle = new("Frame", {
 	Name = "AimFOV", AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, BorderSizePixel = 0,
@@ -3364,16 +3365,40 @@ RunService:BindToRenderStep("AimbotUI_Step", Enum.RenderPriority.Camera.Value + 
 			end
 		end
 		if point then
-			local goal = CFrame.lookAt(camPos, point)
-			if Aim.Smooth <= 0 then
-				cam.CFrame = goal
+			local head = lp.Character and lp.Character:FindFirstChild("Head")
+			local zoom = head and (camPos - head.Position).Magnitude or 0
+			if head and zoom > 2.5 then
+				-- DIS KAMERA: kamera karakterin basina bagli kalir (karakteri takip eder), sadece bakis yonu hedefe doner
+				local pivot = head.Position
+				local to = point - pivot
+				if to.Magnitude > 0.01 then
+					local desired = to.Unit
+					local look = aimLook or cam.CFrame.LookVector
+					if Aim.Smooth <= 0 then
+						look = desired
+					else
+						local k = 1 + 39 * (1 - Aim.Smooth / 100) ^ 2
+						look = look:Lerp(desired, 1 - math.exp(-dt * k))
+						look = look.Magnitude > 0.01 and look.Unit or desired
+					end
+					aimLook = look
+					cam.CFrame = CFrame.lookAt(pivot - look * zoom, pivot)
+				end
 			else
-				local k = 1 + 39 * (1 - Aim.Smooth / 100) ^ 2
-				cam.CFrame = cam.CFrame:Lerp(goal, 1 - math.exp(-dt * k))
+				-- IC KAMERA: eskisi gibi
+				aimLook = nil
+				local goal = CFrame.lookAt(camPos, point)
+				if Aim.Smooth <= 0 then
+					cam.CFrame = goal
+				else
+					local k = 1 + 39 * (1 - Aim.Smooth / 100) ^ 2
+					cam.CFrame = cam.CFrame:Lerp(goal, 1 - math.exp(-dt * k))
+				end
 			end
 		end
 	else
 		aimTarget = nil
+		aimLook = nil
 	end
 end)
 
