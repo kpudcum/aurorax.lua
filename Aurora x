@@ -1,4 +1,4 @@
-l--[[
+--[[
   AURORA X - ULTIMATE INTEGRATED SCRIPT (Mobile Optimized Edition)
   - Mobil cihazlar icin ekran olceklendirmesi ve baslangic boyutu optimize edildi.
 ]]
@@ -14,7 +14,7 @@ local GAME_LOADERS = {
         [140409667345323] = "https://raw.githubusercontent.com/kpudcum/Aurora-x/refs/heads/main/140409667345323",  -- Aura X
         [6961824067] = "https://raw.githubusercontent.com/kpudcum/Aurora-x/refs/heads/main/6961824067",  -- Eşyaları ve İnsanları Bırakmak
         [109258067111533] = "https://raw.githubusercontent.com/kpudcum/Aurora-x/refs/heads/main/109258067111533",  -- Dokunma Hattı
-        [88661816960259] = "https://raw.githubusercontent.com/kpudcum/Aurora-x/refs/heads/main/88661816960259",  -- Kanat Savaşı [BOSS]
+        [88661816960259] = "https://raw.githubusercontent.com/kpudcum/Aurora-x/refs/heads/main/88661816960259",  -- Kanat Savaşı
 }
 do
 	local url = GAME_LOADERS[game.PlaceId] or GAME_LOADERS[game.GameId]
